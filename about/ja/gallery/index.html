@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="1001solutionsが空き時間に作られる場所：バイブコーディングのギャラリー。">
+<link rel="canonical" href="https://1001solutions.ai/about/ja/gallery/">
+<link rel="alternate" hreflang="en" href="https://1001solutions.ai/about/gallery/">
+<link rel="alternate" hreflang="fr" href="https://1001solutions.ai/about/fr/gallery/">
+<link rel="alternate" hreflang="de" href="https://1001solutions.ai/about/de/gallery/">
+<link rel="alternate" hreflang="es" href="https://1001solutions.ai/about/es/gallery/">
+<link rel="alternate" hreflang="it" href="https://1001solutions.ai/about/it/gallery/">
+<link rel="alternate" hreflang="ja" href="https://1001solutions.ai/about/ja/gallery/">
+<link rel="alternate" hreflang="ru" href="https://1001solutions.ai/about/ru/gallery/">
+<link rel="alternate" hreflang="zh-Hans" href="https://1001solutions.ai/about/zh/gallery/">
+<link rel="alternate" hreflang="x-default" href="https://1001solutions.ai/about/gallery/">
+<meta name="theme-color" content="#3B00FF">
+<title>ギャラリー · 1001solutions</title>
+<style>
+/* Layout: one narrow left-aligned column, generous vertical rhythm, a single blue accent; the "core vs custom" file tree is the hero illustration. */
+:root{
+  --bg:#F7F8FC;
+  --fg:#0B1431;
+  --muted:#5A6378;
+  --line:#DDE2EE;
+  --panel:#FFFFFF;
+  --accent:#3D5AFE;
+  --accent-ink:#FFFFFF;
+  --cyan:#19A8FF;
+  --violet:#7B2FF7;
+  --navy:#0B1431;
+  --grad:linear-gradient(92deg,#19A8FF 0%,#3D5AFE 48%,#7B2FF7 100%);
+  --core:#E6EEFF;
+  --custom:#EEF1EA;
+  --display:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1020;--fg:#EEF1FA;--muted:#9BA6C2;--line:#232B45;--panel:#131A30;
+    --accent:#7C9BFF;--accent-ink:#0B1020;--navy:#EEF1FA;--core:#1B2650;--custom:#1A2033;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1020;--fg:#EEF1FA;--muted:#9BA6C2;--line:#232B45;--panel:#131A30;
+  --accent:#7C9BFF;--accent-ink:#0B1020;--navy:#EEF1FA;--core:#1B2650;--custom:#1A2033;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:720px;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0;max-width:62ch}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;font-size:.95rem;padding:.7rem 1.1rem;border-radius:6px;border:1.5px solid var(--accent);text-decoration:none;cursor:pointer;background:var(--panel);color:var(--accent)}
+.btn.primary{background:var(--grad);border-color:transparent;color:#fff}
+.btn:hover{filter:brightness(1.05)}
+
+header.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.2rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+body::before{content:"";display:block;height:4px;background:var(--grad)}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--round);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none}
+.brand .mark{width:38px;height:38px}
+.brand .brand-text{display:grid;line-height:1.05}
+.brand .tagline{font-family:var(--body);font-weight:500;font-size:.72rem;letter-spacing:.02em;color:var(--muted)}
+.brand .d{color:var(--cyan)}.brand .ai{color:var(--navy)}.brand .store{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.92rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--fg)}
+
+.hero{padding-block:3.5rem 3rem;display:grid;gap:1.4rem}
+.hero h1{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800;letter-spacing:-.025em}
+.hero p.lead{font-size:1.15rem;color:var(--muted)}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+
+section{padding-block:3rem;border-top:1px solid var(--line);display:grid;gap:1.4rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.4rem}
+.cols>div{min-width:0;display:grid;gap:.4rem;align-content:start}
+
+/* file tree */
+.tree{font-family:var(--mono);font-size:.86rem;line-height:1.7;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;overflow-x:auto}
+.tree .row{display:flex;justify-content:space-between;gap:1rem;white-space:nowrap}
+.tree .tag{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:0 .45em;border-radius:3px;align-self:center}
+.tree .core .tag{background:var(--core);color:var(--accent)}
+.tree .custom .tag{background:var(--custom);color:var(--muted)}
+.tree .dim{color:var(--muted)}
+.legend{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.legend i{display:inline-block;width:.9em;height:.9em;border-radius:2px;vertical-align:-.1em;margin-right:.4em}
+
+.rule{display:grid;grid-template-columns:2.6rem 1fr;gap:.8rem;align-items:start}
+.rule .k{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.steps{display:grid;gap:1rem;counter-reset:s}
+.step{display:grid;grid-template-columns:2rem 1fr;gap:.8rem;align-items:start}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--mono);font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:50%;width:1.7rem;height:1.7rem;display:grid;place-items:center}
+.step>div{min-width:0;display:grid;gap:.25rem}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.05em .35em}
+
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem;display:grid;gap:.5rem;align-content:start;min-width:0}
+.tier .price{font-family:var(--display);font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.tier .price small{font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--muted)}
+.tier ul{margin:0;padding-left:1.1rem;font-size:.93rem;color:var(--muted)}
+
+form{display:grid;gap:.9rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.3rem}
+.field{display:grid;gap:.3rem}
+label{font-size:.88rem;font-weight:600}
+input,select,textarea{font:inherit;font-size:.95rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:100%}
+textarea{min-height:5rem;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem}
+.out{display:grid;gap:.6rem}
+.out pre{font-family:var(--mono);font-size:.84rem;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.9rem;margin:0}
+.mail{font-family:var(--mono);font-size:.95rem;user-select:all}
+.hint{font-size:.88rem;color:var(--muted)}
+.toast{font-size:.88rem;color:var(--accent)}
+
+/* language menu */
+header.top .right{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.lang{position:relative}
+.lang summary{list-style:none;cursor:pointer;font-size:.92rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.3rem .6rem;display:inline-flex;align-items:center;gap:.35rem;background:var(--panel)}
+.lang summary::-webkit-details-marker{display:none}
+.lang[open] summary{color:var(--fg)}
+.lang ul{position:absolute;right:0;top:calc(100% + .4rem);margin:0;padding:.4rem;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.08);min-width:11rem;z-index:20;display:grid;gap:.1rem}
+.lang li a,.lang li .soon{display:flex;align-items:center;gap:.5rem;padding:.4rem .6rem;border-radius:5px;font-size:.92rem;text-decoration:none;color:var(--fg);white-space:nowrap}
+.lang li a[aria-current]{background:var(--core);color:var(--accent)}
+.lang li a:hover{background:var(--custom)}
+.lang li .soon{color:var(--muted);cursor:default}
+.lang li .soon::after{content:"soon";font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;margin-left:auto;padding-left:.8rem}
+.flag{font-size:1.05em;line-height:1}
+
+/* sovereignty table */
+.sov-keys{display:grid;gap:1rem}
+.sov-keys>div{display:grid;gap:.3rem;padding-left:1rem;border-left:3px solid transparent;border-image:var(--grad) 1}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.c{white-space:nowrap;font-weight:600}
+td.c .flag{margin-right:.4rem}
+
+footer{padding-block:2.5rem 3rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);display:grid;gap:.5rem}
+@media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.gallery figure{margin:0;display:grid;gap:.5rem}
+.gallery img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.gallery figcaption{font-size:.88rem;color:var(--muted)}
+</style>
+<link rel="icon" type="image/png" href="/about/img/favicon.png">
+<link rel="apple-touch-icon" href="/about/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style id="idv">
+/* Identité visuelle 1001 solutions — palette : #3B00FF · #D8FF00 · #0B0D3B · #E8E6FF · #F7F7F2 */
+:root{
+  --bg:#FFFFFF;--fg:#0B0D3B;--muted:#55587F;--line:#DCDAF2;--panel:#FFFFFF;
+  --accent:#3B00FF;--accent-ink:#FFFFFF;--lime:#D8FF00;--navy:#0B0D3B;
+  --cyan:#3B00FF;--violet:#3B00FF;
+  --grad:linear-gradient(#3B00FF,#3B00FF);
+  --core:#E8E6FF;--custom:#F3FFB0;
+  --display:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body:"Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --round:var(--display);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0D3B;--fg:#F7F7F2;--muted:#B9B8E0;--line:#262A78;--panel:#12165C;
+    --accent:#D8FF00;--accent-ink:#0B0D3B;--navy:#F7F7F2;--core:#1D2170;--custom:#2A2F7A;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0D3B;--fg:#F7F7F2;--muted:#B9B8E0;--line:#262A78;--panel:#12165C;
+  --accent:#D8FF00;--accent-ink:#0B0D3B;--navy:#F7F7F2;--core:#1D2170;--custom:#2A2F7A;color-scheme:dark;
+}
+body{font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{height:8px;background:linear-gradient(90deg,#3B00FF 0 34%,#0B0D3B 34% 67%,#D8FF00 67%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body::before{background:linear-gradient(90deg,#3B00FF 0 34%,#FFFFFF 34% 67%,#D8FF00 67%)}}
+:root[data-theme="dark"] body::before{background:linear-gradient(90deg,#3B00FF 0 34%,#FFFFFF 34% 67%,#D8FF00 67%)}
+
+header.top{border-bottom:0;padding-block:1.3rem 1rem}
+.brand{display:block;line-height:0}
+.brand .logo{display:block;height:80px;width:auto}
+nav{gap:.4rem}
+nav a{font-weight:500;padding:.4rem .85rem;border-radius:999px;color:var(--fg)}
+nav a:hover{background:var(--core);color:var(--fg)}
+nav a[aria-current]{background:var(--navy);color:var(--bg)}
+.lang summary{border-radius:999px;border-color:var(--line);font-weight:500;color:var(--fg)}
+.lang ul{border-radius:16px}
+
+h1,h2,h3{letter-spacing:-.02em}
+h2{font-weight:700;font-size:2rem}
+.hero h1{font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.16em}
+.grad{background:var(--lime);color:#0B0D3B;-webkit-background-clip:border-box;background-clip:border-box;padding:.02em .22em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rule .k{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--accent)}
+
+.btn{border-radius:999px;border:2px solid var(--navy);color:var(--navy);background:transparent;padding:.75rem 1.45rem;font-weight:600}
+.btn:hover{filter:none;background:var(--core)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.btn.primary:hover{background:var(--navy);filter:brightness(1.25)}
+.btn.primary::after{content:"\2192";margin-left:.6em;font-weight:700;color:var(--lime)}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .btn.primary{background:var(--lime);border-color:var(--lime);color:#0B0D3B}
+  :root:not([data-theme="light"]) .btn.primary::after{color:#0B0D3B}
+}
+:root[data-theme="dark"] .btn.primary{background:var(--lime);border-color:var(--lime);color:#0B0D3B}
+:root[data-theme="dark"] .btn.primary::after{color:#0B0D3B}
+
+section{border-top:0;padding-block:3.2rem}
+section + section{border-top:1px solid var(--line)}
+.tree,.tier,form,.tbl,.out pre{border-radius:20px;border-color:var(--line)}
+.tier{padding:1.3rem 1.4rem}
+.tree .core .tag{background:var(--core);color:var(--accent)}
+.tree .custom .tag{background:var(--custom);color:var(--fg)}
+.legend i{border-radius:50%}
+code{border-radius:8px}
+input,select,textarea{border-radius:12px;border:1.5px solid var(--line)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.step::before{background:var(--lime);color:#0B0D3B;border:0;font-weight:700}
+.sov-keys>div{border-left:0;border-image:none;border-left:4px solid var(--lime);padding-left:1rem}
+th{font-family:var(--display);font-weight:600;letter-spacing:.1em}
+footer{border-top:1px solid var(--line)}
+</style>
+</head>
+<body style="margin:0">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="/about/ja/"><picture><source media="(prefers-color-scheme: dark)" srcset="/about/img/logo-dark.png"><img class="logo" src="/about/img/logo.png" alt="1001 solutions" width="86" height="80"></picture></a>
+  <div class="right">
+  <nav>
+    <a href="/about/ja/">コンセプト</a>
+    <a href="/about/ja/sovereignty/">主権</a>
+    <a href="/about/ja/licence/">MPL 2.0ライセンス</a>
+    <a href="/about/ja/contribute/">貢献する</a>
+    <a href="/about/ja/support/">サポート</a>
+  </nav>
+  <details class="lang">
+      <summary aria-label="言語"><span class="flag">🇯🇵</span> JA</summary>
+      <ul>
+        <li><a href="/about/gallery/" lang="en"><span class="flag">🇬🇧</span>English</a></li>
+        <li><a href="/about/fr/gallery/" lang="fr"><span class="flag">🇫🇷</span>Français</a></li>
+        <li><a href="/about/de/gallery/" lang="de"><span class="flag">🇩🇪</span>Deutsch</a></li>
+        <li><a href="/about/es/gallery/" lang="es"><span class="flag">🇪🇸</span>Español</a></li>
+        <li><a href="/about/it/gallery/" lang="it"><span class="flag">🇮🇹</span>Italiano</a></li>
+        <li><a href="/about/ja/gallery/" aria-current="true"><span class="flag">🇯🇵</span>日本語</a></li>
+        <li><a href="/about/ru/gallery/" lang="ru"><span class="flag">🇷🇺</span>Русский</a></li>
+        <li><a href="/about/zh/gallery/" lang="zh-Hans"><span class="flag">🇨🇳</span>中文</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<section style="border-top:0">
+  <div class="eyebrow">ギャラリー</div>
+  <h2>バイブコーディング、空き時間エディション。</h2>
+  <p>仕事が終わったあと、1001solutionsが作られている場所。あなたの一枚も送ってください。</p>
+  <div class="gallery">
+    <figure><img src="../../gallery/cart.jpg" alt="スーパーのカートの中で開かれたノートパソコン。ハロウィンのお菓子と歯磨き粉のあいだで。" loading="lazy"><figcaption>撮影：Tibo</figcaption></figure>
+  </div>
+</section>
+
+<footer>
+  <div><strong style="color:var(--fg)">1001solutions.ai</strong></div>
+  <div>コードはMPL 2.0ライセンス · 貢献はDCOに基づく · 連絡先：<span class="mail">admin@1001solutions.ai</span></div>
+</footer>
+
+</div>
+</body>
+</html>
