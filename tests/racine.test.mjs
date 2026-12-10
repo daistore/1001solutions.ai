@@ -42,7 +42,13 @@ test("adresse inconnue sous /about : vraie page 404, sans renvoi", () => {
   for (const chemin of ["/about/inconnue/", "/about/fr/xyz", "/About/x", "/about"]) {
     assert.equal(visiter(PAGE_404, chemin), null, chemin);
   }
-  assert.match(PAGE_404, /<a href="\/about\/">/);
+  assert.match(PAGE_404, /<a href="\/about\/" rel="noreferrer">/);
+});
+
+test("page 404 : les liens vers /about/ ne transmettent pas le référent (langue du visiteur appliquée)", () => {
+  const liens = [...PAGE_404.matchAll(/<a href="\/about\/"[^>]*>/g)].map((m) => m[0]);
+  assert.ok(liens.length > 0);
+  for (const lien of liens) assert.match(lien, /rel="noreferrer"/);
 });
 
 test("page 404 sans JavaScript : liens visibles vers About et vers l'application", () => {
