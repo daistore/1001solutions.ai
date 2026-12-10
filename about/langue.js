@@ -1,10 +1,11 @@
 // Langue des pages About.
-// - Sur chaque page About, mémorise la langue de la page vue.
-// - Sur /about/ (version anglaise de l'accueil), envoie le visiteur vers la
-//   version de sa langue : celle qu'il a choisie la dernière fois, sinon celle
-//   de son navigateur, sinon l'anglais.
+// - Quand le visiteur choisit une langue dans le sélecteur, ce choix est
+//   mémorisé (au clic, avant de changer de page).
+// - Sur /about/ (version anglaise de l'accueil), le visiteur est envoyé vers
+//   la version de sa langue : celle qu'il a choisie dans le sélecteur, sinon
+//   celle de son navigateur, sinon l'anglais.
 // - Pas de redirection quand le visiteur arrive sur /about/ depuis une autre
-//   page About (sélecteur de langue, menu) : il a choisi l'anglais.
+//   page About (menu « The idea », sélecteur) : il veut la page anglaise.
 (function () {
   var LANGUES = ["en", "fr", "de", "es", "it", "ja", "ru", "zh"];
   var CLE = "1001solutions-langue";
@@ -14,6 +15,10 @@
   }
   function ecrire(langue) {
     try { window.localStorage.setItem(CLE, langue); } catch (e) { /* stockage indisponible */ }
+  }
+  function langueDuChemin(chemin) {
+    var m = String(chemin).match(/^\/about\/([a-z]{2})(\/|$)/);
+    return m && LANGUES.indexOf(m[1]) >= 0 ? m[1] : "en";
   }
   function langueDuNavigateur() {
     var liste = (navigator.languages && navigator.languages.length)
@@ -26,21 +31,21 @@
     return "en";
   }
 
-  var chemin = location.pathname;
-  var m = chemin.match(/^\/about\/([a-z]{2})(\/|$)/);
-  var langueDeLaPage = m && LANGUES.indexOf(m[1]) >= 0 ? m[1] : "en";
+  // Choix explicite dans le sélecteur de langue.
+  document.addEventListener("click", function (e) {
+    var lien = e.target && e.target.closest ? e.target.closest(".lang a[href]") : null;
+    if (lien) ecrire(langueDuChemin(lien.getAttribute("href")));
+  });
 
-  if (chemin === "/about/" || chemin === "/about/index.html") {
-    var referent = document.referrer || "";
-    var depuisLeSite = referent.indexOf(location.origin + "/about/") === 0;
-    if (!depuisLeSite) {
-      var memorisee = lire();
-      var cible = LANGUES.indexOf(memorisee) >= 0 ? memorisee : langueDuNavigateur();
-      if (cible !== "en") {
-        location.replace("/about/" + cible + "/" + location.search + location.hash);
-        return;
-      }
-    }
+  var chemin = location.pathname;
+  if (chemin !== "/about/" && chemin !== "/about/index.html") return;
+
+  var referent = document.referrer || "";
+  if (referent.indexOf(location.origin + "/about/") === 0) return;
+
+  var memorisee = lire();
+  var cible = LANGUES.indexOf(memorisee) >= 0 ? memorisee : langueDuNavigateur();
+  if (cible !== "en") {
+    location.replace("/about/" + cible + "/" + location.search + location.hash);
   }
-  ecrire(langueDeLaPage);
 })();

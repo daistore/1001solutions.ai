@@ -12,9 +12,11 @@ const ORIGINE = "https://1001solutions.ai";
 const CLE = "1001solutions-langue";
 
 // Exécute langue.js comme le ferait le navigateur et renvoie où il redirige.
-function visiter(chemin, { langues = ["en-US"], referent = "", memorisee, stockageBloque = false, search = "", hash = "" } = {}) {
+// `clic` simule un clic sur un lien du sélecteur de langue (son href).
+function visiter(chemin, { langues = ["en-US"], referent = "", memorisee, stockageBloque = false, search = "", hash = "", clic } = {}) {
   const stockage = new Map(memorisee ? [[CLE, memorisee]] : []);
   let redirection = null;
+  let surClic = null;
   const localStorage = {
     getItem: (k) => { if (stockageBloque) throw new Error("bloqué"); return stockage.has(k) ? stockage.get(k) : null; },
     setItem: (k, v) => { if (stockageBloque) throw new Error("bloqué"); stockage.set(k, v); },
@@ -22,10 +24,17 @@ function visiter(chemin, { langues = ["en-US"], referent = "", memorisee, stocka
   const contexte = {
     location: { pathname: chemin, origin: ORIGINE, search, hash, replace: (u) => { redirection = u; } },
     navigator: { languages: langues, language: langues[0] },
-    document: { referrer: referent },
+    document: {
+      referrer: referent,
+      addEventListener: (type, f) => { if (type === "click") surClic = f; },
+    },
   };
   contexte.window = { localStorage };
   vm.runInNewContext(SCRIPT, contexte);
+  if (clic !== undefined) {
+    const lien = { getAttribute: () => clic };
+    surClic({ target: { closest: (sel) => (sel === ".lang a[href]" ? lien : null) } });
+  }
   return { redirection, memorisee: stockage.get(CLE) ?? null };
 }
 
@@ -48,10 +57,24 @@ test("langue non proposée : on prend la suivante, sinon l'anglais", () => {
   assert.equal(visiter("/about/", { langues: ["pt-BR", "nl"] }).redirection, null);
 });
 
-test("arrivée depuis le sélecteur de langue : pas de redirection, l'anglais est mémorisé", () => {
-  const r = visiter("/about/", { langues: ["fr-FR"], referent: `${ORIGINE}/about/fr/sovereignty/`, memorisee: "fr" });
-  assert.equal(r.redirection, null);
-  assert.equal(r.memorisee, "en");
+test("arrivée sur /about/ depuis une autre page About : pas de redirection", () => {
+  assert.equal(visiter("/about/", { langues: ["fr-FR"], referent: `${ORIGINE}/about/fr/sovereignty/`, memorisee: "fr" }).redirection, null);
+});
+
+test("choisir une langue dans le sélecteur la mémorise", () => {
+  for (const [href, code] of [["/about/", "en"], ["/about/fr/", "fr"], ["/about/zh/", "zh"]]) {
+    assert.equal(visiter("/about/ja/", { clic: href }).memorisee, code, href);
+  }
+});
+
+test("choisir l'anglais sans référent (navigateur qui ne l'envoie pas) : pas de retour en français", () => {
+  const { memorisee } = visiter("/about/fr/", { langues: ["fr-FR"], clic: "/about/" });
+  assert.equal(visiter("/about/", { langues: ["fr-FR"], memorisee }).redirection, null);
+});
+
+test("un clic hors du sélecteur ne mémorise rien", () => {
+  const stockage = visiter("/about/fr/", { clic: undefined });
+  assert.equal(stockage.memorisee, null);
 });
 
 test("choix mémorisé prioritaire sur la langue du navigateur", () => {
@@ -63,12 +86,13 @@ test("clic sur le logo (passage par la racine) : retour dans la langue de la der
   assert.equal(visiter("/about/", { langues: ["en-US"], referent: `${ORIGINE}/`, memorisee: "de" }).redirection, "/about/de/");
 });
 
-test("les autres pages mémorisent leur langue sans rediriger", () => {
-  for (const [chemin, code] of [["/about/fr/", "fr"], ["/about/ja/sovereignty/", "ja"], ["/about/licence/", "en"], ["/about/gallery/", "en"], ["/about/zh/gallery/", "zh"]]) {
+test("simple visite d'une page : ni redirection ni mémorisation (lien partagé)", () => {
+  for (const chemin of ["/about/fr/", "/about/ja/sovereignty/", "/about/licence/", "/about/gallery/", "/about/zh/gallery/"]) {
     const r = visiter(chemin, { langues: ["fr-FR"] });
     assert.equal(r.redirection, null, chemin);
-    assert.equal(r.memorisee, code, chemin);
+    assert.equal(r.memorisee, null, chemin);
   }
+  assert.equal(visiter("/about/", { langues: ["fr-FR"] }).redirection, "/about/fr/");
 });
 
 test("paramètres et ancre conservés", () => {
@@ -77,7 +101,7 @@ test("paramètres et ancre conservés", () => {
 
 test("stockage indisponible : la langue du navigateur suffit", () => {
   assert.equal(visiter("/about/", { langues: ["it-IT"], stockageBloque: true }).redirection, "/about/it/");
-  assert.equal(visiter("/about/fr/", { stockageBloque: true }).redirection, null);
+  assert.equal(visiter("/about/fr/", { stockageBloque: true, clic: "/about/de/" }).redirection, null);
 });
 
 function pages(dossier) {
