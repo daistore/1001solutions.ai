@@ -82,7 +82,7 @@ test("choix mémorisé prioritaire sur la langue du navigateur", () => {
   assert.equal(visiter("/about/", { langues: ["en-US"], memorisee: "ja" }).redirection, "/about/ja/");
 });
 
-test("clic sur le logo (passage par la racine) : retour dans la langue de la dernière page vue", () => {
+test("arrivée sur /about/ depuis une autre adresse du site : langue choisie dans le sélecteur", () => {
   assert.equal(visiter("/about/", { langues: ["en-US"], referent: `${ORIGINE}/`, memorisee: "de" }).redirection, "/about/de/");
 });
 

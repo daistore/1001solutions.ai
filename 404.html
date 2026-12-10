@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found · 1001solutions</title>
+<script>
+// Adresse inconnue sur 1001solutions.ai : hors de /about, on renvoie vers
+// l'application (même chemin, paramètres et ancre). Sous /about, on garde
+// cette page 404.
+(function () {
+  if (/^\/about(\/|$)/i.test(location.pathname)) return;
+  location.replace("https://1001solutions.daistore.com" + location.pathname + location.search + location.hash);
+})();
+</script>
+<link rel="icon" href="/about/img/favicon.png">
+<style>
+  :root{--bg:#F7F8FC;--fg:#0B1431;--muted:#5A6378;--accent:#3D5AFE;color-scheme:light}
+  @media (prefers-color-scheme: dark){:root{--bg:#0B1020;--fg:#EEF1FA;--muted:#9BA6C2;--accent:#7C9BFF;color-scheme:dark}}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);
+    font:17px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:center;padding:24px}
+  img{display:block;margin:0 auto 24px}
+  h1{font-size:28px;margin:0 0 8px}
+  p{color:var(--muted);margin:0 0 20px}
+  a{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <a href="/about/"><picture><source media="(prefers-color-scheme: dark)" srcset="/about/img/logo-dark.png"><img src="/about/img/logo.png" alt="1001 solutions" width="86" height="80"></picture></a>
+  <h1>Page not found</h1>
+  <p>This page does not exist.</p>
+  <p><a href="/about/">About 1001solutions</a> · <a href="https://1001solutions.daistore.com/">Open the app</a></p>
+</main>
+</body>
+</html>
