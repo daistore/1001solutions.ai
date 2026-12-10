@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const ACCUEIL = "https://1001solutions.ai";
 
@@ -14,7 +15,7 @@ function pages(dossier) {
   });
 }
 
-const toutes = pages(new URL("../about", import.meta.url).pathname);
+const toutes = pages(fileURLToPath(new URL("../about", import.meta.url)));
 
 test("il y a des pages About", () => {
   assert.ok(toutes.length > 0);
