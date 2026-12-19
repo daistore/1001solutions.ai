@@ -170,6 +170,17 @@ section{padding-block:var(--space)}
 .about-more p:last-child{color:var(--muted)}
 @media (min-width:900px){.about-more{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 
+/* créez de la valeur */
+.value-intro{display:grid;gap:1rem;max-width:48rem;margin-bottom:clamp(2rem,4vw,3rem);font-size:1.08rem}
+.value-intro p{color:var(--muted)}
+.value-intro p.turn{color:var(--fg);font-weight:600;font-size:clamp(1.12rem,1rem + .5vw,1.35rem);line-height:1.45;border-left:4px solid var(--lime);padding-left:1.2rem}
+.value-title{font-size:clamp(1.3rem,1.1rem + .9vw,1.7rem);font-weight:700;margin:0 0 clamp(1.2rem,3vw,1.8rem)}
+@media (min-width:900px){.value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.value-who{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:clamp(1.5rem,3vw,2.2rem)}
+.value-who p{background:var(--navy);color:var(--bg);border-radius:var(--r);padding:clamp(1.2rem,2.5vw,1.6rem);font-size:1.08rem;line-height:1.45}
+.value-who strong{color:var(--lime)}
+@media (prefers-color-scheme:dark){.value-who p{background:#141862;color:#F7F7F2}}
+
 /* appel à l'action */
 .band{background:linear-gradient(120deg,#0B0D3B 0%,#1A0F8C 60%,#3B00FF 100%);color:#fff;border-radius:var(--r-lg);padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.6rem;position:relative;overflow:hidden}
 .band::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,255,0,.55),rgba(216,255,0,0));pointer-events:none}
@@ -264,6 +275,32 @@ footer strong{color:var(--fg)}
       <article class="card"><span class="num">÷10</span><h3>AI 支出降低 10 倍</h3><p>1001solutions 根据你的真实需求推荐并调配最有效的 AI：用最好的模型来构建和完成非常复杂的任务，用非常便宜的模型来处理日常请求。</p></article>
       <article class="card"><span class="num">100%</span><h3>让你 100% 独立</h3><p>你构建的一切都归你所有，位于你自己的环境中。你可以随时下载源代码以及所有积累的经验和数据，重新集成并托管在你选择的环境中，安全与主权级别由你决定。</p></article>
       <article class="card"><span class="num">↗</span><h3>成就你的员工</h3><p>1001solutions 让员工更自由地自己寻找解决方案。这当然会提升他们的生产力。但更重要的是，它帮助他们重新发展技能、重拾好奇心，并感受到自己在组织中的影响力。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="valeur">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">创造价值</span>
+      <h2>有了 1001solutions.ai，你的 AI 让你的企业更富有。 <span class="mark">而不是让大模型厂商和科技巨头更富有。</span></h2>
+    </div>
+    <div class="value-intro">
+      <p>每天，你的员工都在借助 AI 把自己的专业知识变成工具、Skills、智能体和自动化流程。他们在创造价值可观的知识资产。</p>
+      <p>如果在 Claude 或 ChatGPT 里构建这些工具，你可能会把自己的专业能力外流，壮大供应商的技术资产，并在自己的本职业务上依赖他们。即使他们的模型并不使用你的数据进行训练，也是如此。</p>
+      <p class="turn">用 1001solutions 扭转这一逻辑：借助大模型的力量，构建属于你自己的资产。</p>
+      <p>我们的开源应用商店部署在你选择的环境中，把员工创建的每一个迷你应用都变成由你掌控的技术资产。大模型可以替换，你的知识产权始终留在你手中。</p>
+    </div>
+    <h3 class="value-title">有了 1001solutions，这些工作成为企业的资产。</h3>
+    <div class="grid value-grid">
+      <article class="card"><span class="num">1</span><h3>团队创造的成果归你所有。</h3><p>每个应用都运行在你的环境中。源代码和数据归你所有，你可以随时更换大模型或托管方，服务不中断。知识产权、业务专长和数据都留在你这里，只属于你，永远如此。</p></article>
+      <article class="card"><span class="num">2</span><h3>充实你的资产负债表。</h3><p>1001solutions 记录开发投入：投入的工时、产出的代码、版本和上线情况。符合条件的开发成本可以按照会计准则（IAS 38，法国为 PCG）在资产负债表上资本化。员工的专业能力由此成为持久、可传承、可估值的软件资产。</p></article>
+      <article class="card"><span class="num">3</span><h3>改善你的 EBITDA。</h3><p>过去，开发成本资本化主要针对技术团队。有了 AI，每一位业务人员都可能成为软件的创造者。通过记录并资本化这些新的、符合条件的开发成本（Capitalized Development Costs），你可以大幅扩大无形资产投资的范围，并显著改善 Adjusted EBITDA。</p></article>
+      <article class="card"><span class="num">4</span><h3>留在企业、推动企业进步的专业能力。</h3><p>散落在大众工具中，它并不真正属于你：既不能复用，也无法传承，更无法估值。汇集到你的应用商店里，它被共享、被改进，员工离开后也依然留在企业中。</p></article>
+    </div>
+    <div class="value-who">
+      <p><strong>对 CEO 而言：</strong> AI 的使用沉淀为资产。</p>
+      <p><strong>对 CFO 而言：</strong> 零散的支出变成可摊销、有记录、可核查的资产。</p>
     </div>
   </div>
 </section>

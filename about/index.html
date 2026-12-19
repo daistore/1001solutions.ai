@@ -170,6 +170,17 @@ section{padding-block:var(--space)}
 .about-more p:last-child{color:var(--muted)}
 @media (min-width:900px){.about-more{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 
+/* créez de la valeur */
+.value-intro{display:grid;gap:1rem;max-width:48rem;margin-bottom:clamp(2rem,4vw,3rem);font-size:1.08rem}
+.value-intro p{color:var(--muted)}
+.value-intro p.turn{color:var(--fg);font-weight:600;font-size:clamp(1.12rem,1rem + .5vw,1.35rem);line-height:1.45;border-left:4px solid var(--lime);padding-left:1.2rem}
+.value-title{font-size:clamp(1.3rem,1.1rem + .9vw,1.7rem);font-weight:700;margin:0 0 clamp(1.2rem,3vw,1.8rem)}
+@media (min-width:900px){.value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.value-who{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:clamp(1.5rem,3vw,2.2rem)}
+.value-who p{background:var(--navy);color:var(--bg);border-radius:var(--r);padding:clamp(1.2rem,2.5vw,1.6rem);font-size:1.08rem;line-height:1.45}
+.value-who strong{color:var(--lime)}
+@media (prefers-color-scheme:dark){.value-who p{background:#141862;color:#F7F7F2}}
+
 /* appel à l'action */
 .band{background:linear-gradient(120deg,#0B0D3B 0%,#1A0F8C 60%,#3B00FF 100%);color:#fff;border-radius:var(--r-lg);padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.6rem;position:relative;overflow:hidden}
 .band::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,255,0,.55),rgba(216,255,0,0));pointer-events:none}
@@ -264,6 +275,32 @@ footer strong{color:var(--fg)}
       <article class="card"><span class="num">÷10</span><h3>Reduces your AI spending by 10×</h3><p>1001solutions suggests and adapts the most effective AI to what you really need: the best model to build and complete very complex tasks, and very cheap models to run day-to-day requests.</p></article>
       <article class="card"><span class="num">100%</span><h3>Makes you 100% independent</h3><p>Everything you build is yours, in your environment. At any time, you can download the source code, along with all the learnings and data, and re-integrate and host it in the environment of your choice, with the level of security and sovereignty you choose.</p></article>
       <article class="card"><span class="num">↗</span><h3>Develops your employees</h3><p>1001solutions helps employees feel freer to find solutions by themselves. Of course, this boosts their productivity. But more importantly, it helps them redevelop their skills and curiosity, and feel the importance of their impact in the organisation.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="valeur">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Create value</span>
+      <h2>With 1001solutions.ai, your AI makes your company richer. <span class="mark">Not the LLM vendors and Big Tech.</span></h2>
+    </div>
+    <div class="value-intro">
+      <p>Every day, your people turn their expertise into tools, Skills, agents and automations with AI. They are building intellectual capital of considerable value.</p>
+      <p>When you build these tools in Claude or ChatGPT, you risk outsourcing your know-how, strengthening your vendors' technology assets and depending on them to run your own business. And that is true even when their models are not trained on your data.</p>
+      <p class="turn">With 1001solutions, turn this around: use the power of LLMs to build your own assets.</p>
+      <p>Our open source store, hosted in the environment of your choice, turns every mini-app your people create into a technology asset under your control. LLMs are interchangeable. Your intellectual property stays with you.</p>
+    </div>
+    <h3 class="value-title">With 1001solutions, this work becomes a company asset.</h3>
+    <div class="grid value-grid">
+      <article class="card"><span class="num">1</span><h3>What your teams create belongs to you.</h3><p>Every app lives in your environment. You own the source code and the data, and you can switch LLM or hosting at any time without service interruption. Your intellectual property, your business know-how and your data stay with you, and only with you, for good.</p></article>
+      <article class="card"><span class="num">2</span><h3>Strengthen your balance sheet.</h3><p>1001solutions documents the development effort: hours spent, code produced, versions and go-live. Eligible development costs can be capitalised on the balance sheet in line with accounting standards (IAS 38, and the PCG in France). Your people's know-how becomes lasting software capital that can be passed on and valued.</p></article>
+      <article class="card"><span class="num">3</span><h3>Improve your EBITDA.</h3><p>Until now, capitalising development costs mostly concerned technical teams. With AI, every business employee can become a software creator. By documenting and capitalising these new eligible development costs (Capitalized Development Costs), you considerably widen the scope of your intangible investments and can significantly improve your Adjusted EBITDA.</p></article>
+      <article class="card"><span class="num">4</span><h3>Know-how that stays and moves the company forward.</h3><p>Scattered across consumer tools, it does not really belong to you: you can neither reuse it, nor pass it on, nor put a value on it. Gathered in your app store, it is shared, it improves, and it stays in the company when someone leaves.</p></article>
+    </div>
+    <div class="value-who">
+      <p><strong>For the CEO:</strong> using AI becomes a lasting asset.</p>
+      <p><strong>For the CFO:</strong> a scattered expense becomes a depreciable asset, documented and verifiable.</p>
     </div>
   </div>
 </section>

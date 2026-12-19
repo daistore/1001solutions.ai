@@ -171,6 +171,17 @@ section{padding-block:var(--space)}
 .about-more p:last-child{color:var(--muted)}
 @media (min-width:900px){.about-more{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 
+/* créez de la valeur */
+.value-intro{display:grid;gap:1rem;max-width:48rem;margin-bottom:clamp(2rem,4vw,3rem);font-size:1.08rem}
+.value-intro p{color:var(--muted)}
+.value-intro p.turn{color:var(--fg);font-weight:600;font-size:clamp(1.12rem,1rem + .5vw,1.35rem);line-height:1.45;border-left:4px solid var(--lime);padding-left:1.2rem}
+.value-title{font-size:clamp(1.3rem,1.1rem + .9vw,1.7rem);font-weight:700;margin:0 0 clamp(1.2rem,3vw,1.8rem)}
+@media (min-width:900px){.value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.value-who{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:clamp(1.5rem,3vw,2.2rem)}
+.value-who p{background:var(--navy);color:var(--bg);border-radius:var(--r);padding:clamp(1.2rem,2.5vw,1.6rem);font-size:1.08rem;line-height:1.45}
+.value-who strong{color:var(--lime)}
+@media (prefers-color-scheme:dark){.value-who p{background:#141862;color:#F7F7F2}}
+
 /* appel à l'action */
 .band{background:linear-gradient(120deg,#0B0D3B 0%,#1A0F8C 60%,#3B00FF 100%);color:#fff;border-radius:var(--r-lg);padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.6rem;position:relative;overflow:hidden}
 .band::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,255,0,.55),rgba(216,255,0,0));pointer-events:none}
@@ -265,6 +276,32 @@ footer strong{color:var(--fg)}
       <article class="card"><span class="num">÷10</span><h3>AIコストを10分の1に</h3><p>1001solutionsは、本当に必要なことに合わせて最も効果的なAIを提案し、使い分けます。非常に複雑なタスクの構築と実行には最高のモデルを、日々のリクエストにはとても安価なモデルを。</p></article>
       <article class="card"><span class="num">100%</span><h3>100%の独立性</h3><p>作ったものはすべて、あなたの環境にあるあなたのものです。いつでもソースコードを、蓄積した知見やデータとともにダウンロードし、お好きな環境に再統合してホストできます。セキュリティと主権のレベルも自由に選べます。</p></article>
       <article class="card"><span class="num">↗</span><h3>社員の成長を支える</h3><p>1001solutionsは、社員が自分で解決策を見つけることに、もっと自由を感じられるようにします。もちろん生産性も高まります。しかしそれ以上に、スキルや好奇心を取り戻し、組織の中で自分が生み出す影響の大きさを実感できるようになります。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="valeur">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">価値を生み出す</span>
+      <h2>1001solutions.ai なら、AI があなたの会社を豊かにします。 <span class="mark">LLM ベンダーやビッグテックではなく。</span></h2>
+    </div>
+    <div class="value-intro">
+      <p>社員は毎日、AI を使って自らの専門知識をツール、Skills、エージェント、自動化へと変えています。それは大きな価値を持つ知的資産です。</p>
+      <p>こうしたツールを Claude や ChatGPT の中で作ると、ノウハウを外部に流出させ、ベンダーの技術資産を強化し、自社の業務そのものをベンダーに依存するおそれがあります。たとえ自社のデータがモデルの学習に使われていなくても、です。</p>
+      <p class="turn">1001solutions で、この流れを逆転させましょう。LLM の力を、自社の資産づくりに使うのです。</p>
+      <p>お好きな環境でホストできるオープンソースのストアが、社員の作るミニアプリ一つひとつを、自社が管理する技術資産に変えます。LLM は取り替えられます。知的財産は自社に残ります。</p>
+    </div>
+    <h3 class="value-title">1001solutions なら、この仕事が会社の資産になります。</h3>
+    <div class="grid value-grid">
+      <article class="card"><span class="num">1</span><h3>チームが作ったものは、あなたのものです。</h3><p>すべてのアプリはあなたの環境で動きます。ソースコードとデータはあなたのもので、LLM やホスティングはいつでもサービスを止めずに切り替えられます。知的財産、業務のノウハウ、データは、あなたのもとに、あなただけのもとに、ずっと残ります。</p></article>
+      <article class="card"><span class="num">2</span><h3>貸借対照表を充実させる。</h3><p>1001solutions は開発の取り組みを記録します。費やした時間、作成したコード、バージョン、稼働開始。要件を満たす開発費は、会計基準（IAS 38、フランスでは PCG）に従って資産計上できます。社員のノウハウが、長く使え、引き継げ、評価できるソフトウェア資産になります。</p></article>
+      <article class="card"><span class="num">3</span><h3>EBITDA を改善する。</h3><p>これまで開発費の資産化は主に技術チームが対象でした。AI により、業務部門の社員一人ひとりがソフトウェアの作り手になり得ます。こうした新たな資産化可能な開発費（Capitalized Development Costs）を記録し資産計上することで、無形資産投資の範囲が大きく広がり、Adjusted EBITDA を大きく改善できる可能性があります。</p></article>
+      <article class="card"><span class="num">4</span><h3>会社に残り、会社を前進させるノウハウ。</h3><p>一般向けツールに散らばったノウハウは、本当の意味であなたのものではありません。再利用も、継承も、評価もできません。アプリストアに集めれば、共有され、磨かれ、社員が去っても会社に残ります。</p></article>
+    </div>
+    <div class="value-who">
+      <p><strong>CEO にとって：</strong> AI の活用が資産になります。</p>
+      <p><strong>CFO にとって：</strong> 散らばった支出が、記録され検証できる償却資産になります。</p>
     </div>
   </div>
 </section>

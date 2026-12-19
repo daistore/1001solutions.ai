@@ -170,6 +170,17 @@ section{padding-block:var(--space)}
 .about-more p:last-child{color:var(--muted)}
 @media (min-width:900px){.about-more{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 
+/* créez de la valeur */
+.value-intro{display:grid;gap:1rem;max-width:48rem;margin-bottom:clamp(2rem,4vw,3rem);font-size:1.08rem}
+.value-intro p{color:var(--muted)}
+.value-intro p.turn{color:var(--fg);font-weight:600;font-size:clamp(1.12rem,1rem + .5vw,1.35rem);line-height:1.45;border-left:4px solid var(--lime);padding-left:1.2rem}
+.value-title{font-size:clamp(1.3rem,1.1rem + .9vw,1.7rem);font-weight:700;margin:0 0 clamp(1.2rem,3vw,1.8rem)}
+@media (min-width:900px){.value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.value-who{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:clamp(1.5rem,3vw,2.2rem)}
+.value-who p{background:var(--navy);color:var(--bg);border-radius:var(--r);padding:clamp(1.2rem,2.5vw,1.6rem);font-size:1.08rem;line-height:1.45}
+.value-who strong{color:var(--lime)}
+@media (prefers-color-scheme:dark){.value-who p{background:#141862;color:#F7F7F2}}
+
 /* appel à l'action */
 .band{background:linear-gradient(120deg,#0B0D3B 0%,#1A0F8C 60%,#3B00FF 100%);color:#fff;border-radius:var(--r-lg);padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.6rem;position:relative;overflow:hidden}
 .band::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,255,0,.55),rgba(216,255,0,0));pointer-events:none}
@@ -264,6 +275,32 @@ footer strong{color:var(--fg)}
       <article class="card"><span class="num">÷10</span><h3>Senkt Ihre KI-Ausgaben um das Zehnfache</h3><p>1001solutions schlägt die wirksamste KI vor und passt sie an Ihren tatsächlichen Bedarf an: das beste Modell, um sehr komplexe Aufgaben zu entwickeln und zu erledigen, und sehr günstige Modelle für die alltäglichen Anfragen.</p></article>
       <article class="card"><span class="num">100%</span><h3>Macht Sie zu 100 % unabhängig</h3><p>Alles, was Sie bauen, gehört Ihnen, in Ihrer Umgebung. Sie können jederzeit den Quellcode samt allen Erkenntnissen und Daten herunterladen, ihn wieder integrieren und in der Umgebung Ihrer Wahl hosten, mit dem Sicherheits- und Souveränitätsniveau Ihrer Wahl.</p></article>
       <article class="card"><span class="num">↗</span><h3>Entwickelt Ihre Mitarbeitenden</h3><p>1001solutions hilft Mitarbeitenden, sich freier zu fühlen, selbst Lösungen zu finden. Das steigert natürlich ihre Produktivität. Wichtiger noch: Es hilft ihnen, ihre Fähigkeiten und ihre Neugier neu zu entfalten und zu spüren, wie wichtig ihr Beitrag für die Organisation ist.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="valeur">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Werte schaffen</span>
+      <h2>Mit 1001solutions.ai macht Ihre KI Ihr Unternehmen reicher. <span class="mark">Nicht die LLM-Anbieter und Big Tech.</span></h2>
+    </div>
+    <div class="value-intro">
+      <p>Jeden Tag verwandeln Ihre Mitarbeitenden ihr Fachwissen mit KI in Werkzeuge, Skills, Agenten und Automatisierungen. Sie schaffen geistiges Kapital von erheblichem Wert.</p>
+      <p>Wenn Sie diese Werkzeuge in Claude oder ChatGPT bauen, riskieren Sie, Ihr Know-how auszulagern, das Technologievermögen Ihrer Anbieter zu stärken und für Ihr eigenes Geschäft von ihnen abhängig zu werden. Und das selbst dann, wenn ihre Modelle nicht mit Ihren Daten trainiert werden.</p>
+      <p class="turn">Mit 1001solutions drehen Sie diese Logik um: Nutzen Sie die Leistung der LLMs, um Ihr eigenes Vermögen aufzubauen.</p>
+      <p>Unser Open-Source-Store, gehostet in der Umgebung Ihrer Wahl, macht jede Mini-App Ihrer Mitarbeitenden zu einem technologischen Vermögenswert unter Ihrer Kontrolle. LLMs sind austauschbar. Ihr geistiges Eigentum bleibt bei Ihnen.</p>
+    </div>
+    <h3 class="value-title">Mit 1001solutions wird diese Arbeit zu einem Vermögenswert des Unternehmens.</h3>
+    <div class="grid value-grid">
+      <article class="card"><span class="num">1</span><h3>Was Ihre Teams schaffen, gehört Ihnen.</h3><p>Jede App lebt in Ihrer Umgebung. Quellcode und Daten gehören Ihnen, und Sie können jederzeit LLM oder Hosting wechseln, ohne Betriebsunterbrechung. Ihr geistiges Eigentum, Ihr fachliches Know-how und Ihre Daten bleiben bei Ihnen, nur bei Ihnen, dauerhaft.</p></article>
+      <article class="card"><span class="num">2</span><h3>Stärken Sie Ihre Bilanz.</h3><p>1001solutions dokumentiert den Entwicklungsaufwand: aufgewendete Stunden, erstellter Code, Versionen und Inbetriebnahme. Aktivierungsfähige Entwicklungskosten können gemäß den Rechnungslegungsstandards (IAS 38, in Frankreich PCG) in der Bilanz aktiviert werden. So wird das Know-how Ihrer Mitarbeitenden zu dauerhaftem, übertragbarem und bewertbarem Softwarevermögen.</p></article>
+      <article class="card"><span class="num">3</span><h3>Verbessern Sie Ihr EBITDA.</h3><p>Bisher betraf die Aktivierung von Entwicklungskosten vor allem technische Teams. Mit KI kann jede Fachkraft zur Softwareentwicklerin oder zum Softwareentwickler werden. Indem Sie diese neuen aktivierungsfähigen Entwicklungskosten (Capitalized Development Costs) dokumentieren und aktivieren, erweitern Sie den Umfang Ihrer immateriellen Investitionen deutlich und können Ihr Adjusted EBITDA spürbar verbessern.</p></article>
+      <article class="card"><span class="num">4</span><h3>Know-how, das bleibt und das Unternehmen voranbringt.</h3><p>Verstreut in Verbraucher-Tools gehört es Ihnen nicht wirklich: Man kann es weder wiederverwenden noch weitergeben noch bewerten. Gebündelt in Ihrem App-Store wird es geteilt, verbessert und bleibt im Unternehmen, wenn jemand geht.</p></article>
+    </div>
+    <div class="value-who">
+      <p><strong>Für den CEO:</strong> KI-Nutzung wird zu bleibendem Vermögen.</p>
+      <p><strong>Für den CFO:</strong> Eine verstreute Ausgabe wird zu einem abschreibbaren, dokumentierten und prüfbaren Vermögenswert.</p>
     </div>
   </div>
 </section>

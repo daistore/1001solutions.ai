@@ -170,6 +170,17 @@ section{padding-block:var(--space)}
 .about-more p:last-child{color:var(--muted)}
 @media (min-width:900px){.about-more{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 
+/* créez de la valeur */
+.value-intro{display:grid;gap:1rem;max-width:48rem;margin-bottom:clamp(2rem,4vw,3rem);font-size:1.08rem}
+.value-intro p{color:var(--muted)}
+.value-intro p.turn{color:var(--fg);font-weight:600;font-size:clamp(1.12rem,1rem + .5vw,1.35rem);line-height:1.45;border-left:4px solid var(--lime);padding-left:1.2rem}
+.value-title{font-size:clamp(1.3rem,1.1rem + .9vw,1.7rem);font-weight:700;margin:0 0 clamp(1.2rem,3vw,1.8rem)}
+@media (min-width:900px){.value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.value-who{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:clamp(1.5rem,3vw,2.2rem)}
+.value-who p{background:var(--navy);color:var(--bg);border-radius:var(--r);padding:clamp(1.2rem,2.5vw,1.6rem);font-size:1.08rem;line-height:1.45}
+.value-who strong{color:var(--lime)}
+@media (prefers-color-scheme:dark){.value-who p{background:#141862;color:#F7F7F2}}
+
 /* appel à l'action */
 .band{background:linear-gradient(120deg,#0B0D3B 0%,#1A0F8C 60%,#3B00FF 100%);color:#fff;border-radius:var(--r-lg);padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.6rem;position:relative;overflow:hidden}
 .band::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,255,0,.55),rgba(216,255,0,0));pointer-events:none}
@@ -264,6 +275,32 @@ footer strong{color:var(--fg)}
       <article class="card"><span class="num">÷10</span><h3>Riduce di 10 volte la tua spesa in IA</h3><p>1001solutions propone e adatta l'IA più efficace in base a ciò di cui hai davvero bisogno: il modello migliore per costruire e portare a termine compiti molto complessi, e modelli molto economici per le richieste quotidiane.</p></article>
       <article class="card"><span class="num">100%</span><h3>Ti rende indipendente al 100%</h3><p>Tutto ciò che costruisci è tuo, nel tuo ambiente. In qualsiasi momento puoi scaricare il codice sorgente, insieme a tutti gli apprendimenti e i dati, e reintegrarlo e ospitarlo nell'ambiente che preferisci, con il livello di sicurezza e sovranità che scegli.</p></article>
       <article class="card"><span class="num">↗</span><h3>Fa crescere i tuoi dipendenti</h3><p>1001solutions aiuta i dipendenti a sentirsi più liberi di trovare soluzioni da soli. Certo, questo ne aumenta la produttività. Ma soprattutto li aiuta a sviluppare di nuovo le proprie competenze e la propria curiosità, e a sentire l'importanza del loro impatto nell'organizzazione.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="valeur">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Create valore</span>
+      <h2>Con 1001solutions.ai, la vostra IA arricchisce la vostra azienda. <span class="mark">Non i fornitori di LLM e le Big Tech.</span></h2>
+    </div>
+    <div class="value-intro">
+      <p>Ogni giorno i vostri collaboratori trasformano la loro competenza in strumenti, Skills, agenti e automazioni grazie all'IA. Creano un patrimonio intellettuale di valore considerevole.</p>
+      <p>Costruendo questi strumenti in Claude o ChatGPT, rischiate di esternalizzare il vostro know-how, di rafforzare il patrimonio tecnologico dei vostri fornitori e di dipendere da loro per svolgere il vostro stesso mestiere. E questo anche quando i loro modelli non vengono addestrati sui vostri dati.</p>
+      <p class="turn">Con 1001solutions, invertite questa logica: usate la potenza degli LLM per costruire il vostro patrimonio.</p>
+      <p>Il nostro store open source, ospitato nell'ambiente di vostra scelta, trasforma ogni mini-app creata dai vostri collaboratori in un asset tecnologico sotto il vostro controllo. Gli LLM sono intercambiabili. La vostra proprietà intellettuale resta a voi.</p>
+    </div>
+    <h3 class="value-title">Con 1001solutions, questo lavoro diventa un asset dell'azienda.</h3>
+    <div class="grid value-grid">
+      <article class="card"><span class="num">1</span><h3>Ciò che i vostri team creano vi appartiene.</h3><p>Ogni app vive nel vostro ambiente. Siete proprietari del codice sorgente e dei dati, e potete cambiare LLM o hosting in qualsiasi momento senza interruzione del servizio. La proprietà intellettuale, il vostro know-how e i vostri dati restano a voi, e solo a voi, per sempre.</p></article>
+      <article class="card"><span class="num">2</span><h3>Arricchite il vostro bilancio.</h3><p>1001solutions documenta l'impegno di sviluppo: ore dedicate, codice prodotto, versioni e messa in servizio. I costi di sviluppo ammissibili possono essere capitalizzati in bilancio secondo i principi contabili (IAS 38, e il PCG in Francia). Il know-how dei vostri collaboratori diventa così un patrimonio software duraturo, trasmissibile e valorizzabile.</p></article>
+      <article class="card"><span class="num">3</span><h3>Migliorate il vostro EBITDA.</h3><p>Finora la capitalizzazione dei costi di sviluppo riguardava soprattutto i team tecnici. Con l'IA, ogni collaboratore di business può diventare un creatore di software. Documentando e capitalizzando questi nuovi costi di sviluppo ammissibili (Capitalized Development Costs), ampliate considerevolmente il perimetro dei vostri investimenti immateriali e potete migliorare in modo significativo il vostro Adjusted EBITDA.</p></article>
+      <article class="card"><span class="num">4</span><h3>Un know-how che resta e fa crescere l'azienda.</h3><p>Disperso in strumenti consumer, non vi appartiene davvero: non si può riutilizzare, né trasmettere, né valorizzare. Riunito nel vostro store di app, si condivide, migliora e resta in azienda quando qualcuno se ne va.</p></article>
+    </div>
+    <div class="value-who">
+      <p><strong>Per il CEO:</strong> l'uso dell'IA diventa patrimonio.</p>
+      <p><strong>Per il CFO:</strong> una spesa dispersa diventa un asset ammortizzabile, documentato e verificabile.</p>
     </div>
   </div>
 </section>
