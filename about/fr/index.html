@@ -170,6 +170,17 @@ section{padding-block:var(--space)}
 .about-more p:last-child{color:var(--muted)}
 @media (min-width:900px){.about-more{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 
+/* créez de la valeur */
+.value-intro{display:grid;gap:1rem;max-width:48rem;margin-bottom:clamp(2rem,4vw,3rem);font-size:1.08rem}
+.value-intro p{color:var(--muted)}
+.value-intro p.turn{color:var(--fg);font-weight:600;font-size:clamp(1.12rem,1rem + .5vw,1.35rem);line-height:1.45;border-left:4px solid var(--lime);padding-left:1.2rem}
+.value-title{font-size:clamp(1.3rem,1.1rem + .9vw,1.7rem);font-weight:700;margin:0 0 clamp(1.2rem,3vw,1.8rem)}
+@media (min-width:900px){.value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.value-who{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:clamp(1.5rem,3vw,2.2rem)}
+.value-who p{background:var(--navy);color:var(--bg);border-radius:var(--r);padding:clamp(1.2rem,2.5vw,1.6rem);font-size:1.08rem;line-height:1.45}
+.value-who strong{color:var(--lime)}
+@media (prefers-color-scheme:dark){.value-who p{background:#141862;color:#F7F7F2}}
+
 /* appel à l'action */
 .band{background:linear-gradient(120deg,#0B0D3B 0%,#1A0F8C 60%,#3B00FF 100%);color:#fff;border-radius:var(--r-lg);padding:clamp(2rem,5vw,3.5rem);display:grid;gap:1.6rem;position:relative;overflow:hidden}
 .band::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(216,255,0,.55),rgba(216,255,0,0));pointer-events:none}
@@ -264,6 +275,32 @@ footer strong{color:var(--fg)}
       <article class="card"><span class="num">÷10</span><h3>Divise par 10 vos dépenses d'IA</h3><p>1001solutions propose et adapte l'IA la plus efficace selon vos vrais besoins : le meilleur modèle pour construire et mener à bien les tâches très complexes, et des modèles très bon marché pour les demandes du quotidien.</p></article>
       <article class="card"><span class="num">100%</span><h3>Vous rend 100 % indépendant</h3><p>Tout ce que vous construisez vous appartient, dans votre environnement. À tout moment, vous pouvez télécharger le code source, avec tous les apprentissages et les données, puis les réintégrer et les héberger dans l'environnement de votre choix, avec le niveau de sécurité et de souveraineté que vous choisissez.</p></article>
       <article class="card"><span class="num">↗</span><h3>Fait grandir vos salariés</h3><p>1001solutions aide les salariés à se sentir plus libres de trouver des solutions par eux-mêmes. Bien sûr, cela booste leur productivité. Mais surtout, cela les aide à redévelopper leurs compétences et leur curiosité, et à sentir l'importance de leur impact dans l'organisation.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="valeur">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Créez de la valeur</span>
+      <h2>Avec 1001solutions.ai, votre IA enrichit votre entreprise. <span class="mark">Pas celle des LLM et des Gafam.</span></h2>
+    </div>
+    <div class="value-intro">
+      <p>Chaque jour, vos collaborateurs transforment leur expertise en outils, en Skills, en agents et en automatisations grâce à l'IA. Ils créent un patrimoine intellectuel d'une valeur considérable.</p>
+      <p>En construisant ces outils dans Claude ou ChatGPT, vous risquez d'externaliser votre savoir-faire, de renforcer le patrimoine technologique de vos fournisseurs et de devenir dépendant d'eux pour exercer votre propre métier. Et ce, même lorsque leurs modèles ne sont pas entraînés sur vos données.</p>
+      <p class="turn">Avec 1001solutions, inversez cette logique : utilisez la puissance des LLM pour construire votre propre patrimoine.</p>
+      <p>Notre store open source, hébergé dans l'environnement de votre choix, transforme chaque mini-app créée par vos collaborateurs en un actif technologique sous votre contrôle. Les LLM sont interchangeables. Votre propriété intellectuelle reste chez vous.</p>
+    </div>
+    <h3 class="value-title">Avec 1001solutions, ce travail devient un actif de l'entreprise.</h3>
+    <div class="grid value-grid">
+      <article class="card"><span class="num">1</span><h3>Ce que vos équipes créent vous appartient.</h3><p>Chaque app vit dans votre environnement. Vous êtes propriétaire du code source et des données, et pouvez à tout moment changer de LLM ou d'hébergement sans interruption de service. La propriété intellectuelle, vos savoir-faire métiers et vos données restent chez vous, et uniquement chez vous, pour toujours.</p></article>
+      <article class="card"><span class="num">2</span><h3>Enrichissez votre bilan.</h3><p>1001solutions documente l'effort de développement : heures consacrées, code produit, versions et mise en service. Les coûts de développement éligibles peuvent être immobilisés au bilan conformément aux normes comptables (IAS 38, PCG). Le savoir-faire de vos collaborateurs devient ainsi un patrimoine logiciel durable, transmissible et valorisable.</p></article>
+      <article class="card"><span class="num">3</span><h3>Améliorez votre EBITDA.</h3><p>Jusqu'ici, la capitalisation des coûts de développement concernait essentiellement les équipes techniques. Avec l'IA, chaque collaborateur métier devient potentiellement un créateur de logiciels. En documentant et en capitalisant ces nouveaux coûts de développement éligibles (Capitalized Development Costs), vous élargissez considérablement le périmètre de vos investissements immatériels et pouvez améliorer significativement votre Adjusted EBITDA.</p></article>
+      <article class="card"><span class="num">4</span><h3>Un savoir-faire qui reste et fait progresser l'entreprise.</h3><p>Dispersé dans des outils grand public, il ne vous appartient pas vraiment : on ne peut ni le réutiliser, ni le transmettre, ni le valoriser. Rassemblé dans votre store d'apps, il se partage, s'améliore et reste dans l'entreprise quand un collaborateur s'en va.</p></article>
+    </div>
+    <div class="value-who">
+      <p><strong>Pour le CEO :</strong> l'usage de l'IA devient un patrimoine.</p>
+      <p><strong>Pour le CFO :</strong> une dépense diffuse devient un actif amortissable, documenté et vérifiable.</p>
     </div>
   </div>
 </section>
